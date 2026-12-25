@@ -236,6 +236,7 @@ a { color: inherit; }
 .tone-claim { --card-accent: #5b7189; --card-strong: #1b3a5c; }
 .tone-spec { --card-accent: #4f46e5; --card-strong: #1f2328; }
 .tone-telecom { --card-accent: #0e6b6f; --card-strong: #0e4a4e; }
+.tone-forms { --card-accent: #b45309; --card-strong: #334f72; }
 
 /* About */
 .about { padding-bottom: 56px; }

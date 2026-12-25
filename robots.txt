@@ -5,3 +5,4 @@ Sitemap: https://effectivenss.github.io/biz-support/sitemap.xml
 Sitemap: https://effectivenss.github.io/finance-claim/sitemap.xml
 Sitemap: https://effectivenss.github.io/ai-it-compare/sitemap.xml
 Sitemap: https://effectivenss.github.io/telecom-rental/sitemap.xml
+Sitemap: https://effectivenss.github.io/work-forms/sitemap.xml
