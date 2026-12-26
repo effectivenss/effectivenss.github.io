@@ -1,8 +1,8 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://effectivenss.github.io/biz-support/sitemap.xml
-Sitemap: https://effectivenss.github.io/finance-claim/sitemap.xml
-Sitemap: https://effectivenss.github.io/ai-it-compare/sitemap.xml
-Sitemap: https://effectivenss.github.io/telecom-rental/sitemap.xml
-Sitemap: https://effectivenss.github.io/work-forms/sitemap.xml
+Sitemap: https://bizlifenote.com/biz-support/sitemap.xml
+Sitemap: https://bizlifenote.com/finance-claim/sitemap.xml
+Sitemap: https://bizlifenote.com/ai-it-compare/sitemap.xml
+Sitemap: https://bizlifenote.com/telecom-rental/sitemap.xml
+Sitemap: https://bizlifenote.com/work-forms/sitemap.xml
