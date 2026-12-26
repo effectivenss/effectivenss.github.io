@@ -761,3 +761,95 @@ body { background: var(--bg); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .back-to-top { transition: none; transform: none; }
 }
+
+/* ==========================================================================
+   최신 글 카드 · 노트별 글 수 표기 (2026-12-27)
+   ========================================================================== */
+.hero-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px;
+  margin: 24px 0 0; padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, .18);
+  color: rgba(255, 255, 255, .84);
+  font-size: .84rem; font-weight: 600; letter-spacing: 0;
+}
+.hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+.hero-meta span + span::before {
+  content: ""; width: 3px; height: 3px; border-radius: 999px;
+  background: rgba(255, 255, 255, .5);
+}
+
+.hub-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+.hub-head .hub-label { align-self: center; }
+.hub-count {
+  display: inline-flex; align-items: center; padding: 4px 11px;
+  border-radius: 6px; background: #fff; border: 1px solid var(--line);
+  color: var(--muted); font-size: .72rem; font-weight: 700;
+  letter-spacing: 0; line-height: 1.4; white-space: nowrap;
+}
+
+.latest-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;
+}
+.latest-card {
+  background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(9, 18, 36, .05), 0 18px 40px -28px rgba(9, 18, 36, .45);
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.latest-card:hover, .latest-card:focus-within {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--card-accent) 55%, var(--line));
+  box-shadow: 0 2px 4px rgba(9, 18, 36, .06), 0 28px 54px -24px color-mix(in srgb, var(--card-accent) 50%, transparent);
+}
+.latest-card-link {
+  display: flex; flex-direction: column; height: 100%;
+  text-decoration: none; color: inherit; outline-offset: -4px;
+}
+.latest-thumb {
+  display: block; aspect-ratio: 1200 / 630; overflow: hidden;
+  background: #0c1d36; border-bottom: 1px solid var(--line-soft);
+}
+.latest-thumb img { display: block; width: 100%; max-width: 100%; height: auto; object-fit: cover; }
+.latest-body { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 20px 24px; }
+.latest-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  font-size: .74rem; font-weight: 700; color: var(--muted); letter-spacing: 0;
+}
+.latest-site {
+  display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 6px;
+  background: color-mix(in srgb, var(--card-accent) 14%, #fff);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 34%, transparent);
+  color: color-mix(in srgb, var(--card-accent) 78%, #111);
+  font-weight: 800; letter-spacing: .04em;
+}
+.latest-cat { color: var(--muted); font-weight: 600; }
+.latest-meta time { margin-left: auto; color: var(--muted); font-weight: 600; }
+.latest-card h3 {
+  margin: 0; font-size: 1.1rem; font-weight: 800; line-height: 1.44;
+  letter-spacing: -.03em; color: var(--card-strong);
+}
+.latest-card p { margin: 0; flex: 1; color: var(--muted); font-size: .9rem; line-height: 1.72; }
+.latest-go {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line-soft);
+  font-weight: 700; font-size: .86rem; letter-spacing: -.01em;
+  color: color-mix(in srgb, var(--card-accent) 80%, #111);
+}
+.latest-go-arrow {
+  display: inline-grid; place-items: center; width: 26px; height: 26px;
+  border-radius: 999px; background: var(--card-accent); color: #fff;
+  font-size: .82rem; transition: transform .2s ease;
+}
+.latest-card:hover .latest-go-arrow { transform: translateX(4px); }
+
+@media (max-width: 760px) {
+  .latest-grid { grid-template-columns: 1fr; gap: 16px; }
+  .latest-body { padding: 18px 20px; }
+  .latest-card h3 { font-size: 1.04rem; }
+  .hero-meta { margin-top: 20px; padding-top: 16px; font-size: .8rem; gap: 4px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .latest-card, .latest-go-arrow { transition: none; }
+  .latest-card:hover, .latest-card:focus-within { transform: none; }
+}
