@@ -640,3 +640,80 @@ body { font-size: 16px; line-height: 1.72; }
   .page-body { padding: 28px 0 52px; }
   .page-card { padding: 24px 20px; }
 }
+
+/* ==========================================================================
+   REPORT EDITION · 비즈 & 라이프 노트 허브 디자인 전문화 리뉴얼 (2026-12-26)
+   · 다크 네이비 리포트 그리드 히어로 · 화이트 허브 카드 · 시그니처 컬러 스펙트럼
+   ========================================================================== */
+:root {
+  --bg: #f1f4f9;
+  --surface: #ffffff;
+  --ink: #0d1626;
+  --muted: #51607a;
+  --line: #d8e0eb;
+  --line-soft: #e7ecf4;
+  --brand: #0c1d36;
+  --accent: #059669;
+  --accent-bright: #6ee7b7;
+  --footer-bg: #07111f;
+}
+body { background: var(--bg); color: var(--ink); }
+.site-header {
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .9), 0 16px 34px -30px rgba(9, 18, 36, .6);
+}
+.site-nav a { font-weight: 600; letter-spacing: -0.01em; }
+.hero {
+  background:
+    linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px) 0 0 / 100% 52px,
+    linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px) 0 0 / 52px 100%,
+    radial-gradient(circle at 86% 0%, rgba(5, 150, 105, .46), transparent 46%),
+    radial-gradient(circle at 2% 108%, rgba(79, 70, 229, .30), transparent 46%),
+    linear-gradient(140deg, #0c1d36 0%, #14294a 54%, #1b3557 100%);
+}
+.hero::after { height: 4px; }
+.hero .eyebrow { font-size: .72rem; font-weight: 800; letter-spacing: .2em; }
+.hero-points li { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .26); font-weight: 600; letter-spacing: 0; }
+.section-head { border-bottom: 1px solid color-mix(in srgb, var(--brand) 16%, var(--line)); }
+.section-head h2 { position: relative; padding-bottom: 10px; letter-spacing: -0.04em; }
+.section-head h2::after {
+  content: ""; position: absolute; left: 0; bottom: -1px; width: 52px; height: 4px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #14b8a6);
+}
+.section-head span { letter-spacing: 0; }
+.hub-grid { gap: 22px; }
+.hub-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(9, 18, 36, .05), 0 18px 40px -28px rgba(9, 18, 36, .45);
+}
+.hub-card::before { height: 5px; opacity: 1; background: linear-gradient(90deg, var(--card-strong) 0%, var(--card-accent) 100%); }
+.hub-card:hover, .hub-card:focus-within {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--card-accent) 55%, var(--line));
+  box-shadow: 0 2px 4px rgba(9, 18, 36, .06), 0 28px 54px -24px color-mix(in srgb, var(--card-accent) 50%, transparent);
+}
+.hub-label { border-radius: 6px; letter-spacing: .08em; }
+.hub-card h3 { letter-spacing: -0.04em; }
+.hub-tags span { border-radius: 6px; }
+.hub-go { border-top: 1px solid var(--line-soft); }
+.hub-go-arrow { box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--card-accent) 80%, transparent); }
+.about-grid p {
+  padding: 18px 20px; background: var(--surface);
+  border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 0 14px 14px 0;
+  box-shadow: 0 1px 2px rgba(9, 18, 36, .04), 0 14px 30px -28px rgba(9, 18, 36, .35);
+}
+.site-footer { background: linear-gradient(180deg, var(--footer-bg) 0%, #04090f 100%); border-top: 4px solid var(--accent); }
+.footer-brand { padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.page-card { border: 1px solid var(--line); }
+.page-card h1 { letter-spacing: -0.045em; }
+.page-card h2 { border-bottom: 2px solid color-mix(in srgb, var(--accent) 42%, var(--line)); }
+.contact-box { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 14px 14px 0; }
+.cp-ad-box { border-radius: 16px; }
+
+@media (max-width: 760px) {
+  .about-grid p { padding: 15px 16px; }
+  .section-head h2::after { width: 40px; }
+}
