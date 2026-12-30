@@ -118,7 +118,7 @@
   <meta name="naver-site-verification" content="6459d9066904e6ddd2e76b673961cc5083184bbd" />
   <meta name="google-site-verification" content="13_F6ZP65KHxooLpG4L6LARoBh_chVT1f3G2mFMMhLw" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=20261231a">
+  <link rel="stylesheet" href="styles.css?v=20261231c">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-K34B5E40P5"></script>
   <script>
@@ -164,6 +164,41 @@
         <li><a href="https://bizlifenote.com/work-forms/">업무 서식</a></li>
       </ul>
       <p class="hero-meta"><span>전체 36편</span><span>최종 업데이트 2026년 12월 30일</span></p>
+    </div>
+  </section>
+
+  <section class="section container search-section" id="search" aria-labelledby="search-title">
+    <div class="section-head">
+      <h2 id="search-title">통합 검색</h2>
+      <span>다섯 개 노트의 글 36편과 계산기 5종을 한 번에 찾아보세요</span>
+    </div>
+    <div class="search-widget" data-search-widget>
+      <form class="search-form" role="search" action="./" method="get" data-search-form>
+        <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg></span>
+        <label class="sr-only" for="hub-search">통합 검색</label>
+        <input id="hub-search" class="search-input" type="search" name="q" placeholder="키워드로 검색 (예: 육아휴직, 연말정산, 부가세, 계산기, 인터넷)" autocomplete="off" enterkeyhint="search" aria-controls="search-panel" aria-expanded="true" data-search-input>
+        <button type="button" class="search-clear" aria-label="검색어 지우기" title="검색어 지우기" data-search-clear hidden>×</button>
+      </form>
+      <div class="search-panel" id="search-panel" data-search-panel>
+        <div class="search-block" data-rec-block>
+          <p class="search-block-title">추천 검색어</p>
+          <div class="search-chips" data-rec-chips></div>
+        </div>
+        <div class="search-results-wrap" data-results-block hidden>
+          <div class="search-related" data-related-block hidden>
+            <p class="search-block-title">연관검색어</p>
+            <div class="search-chips" data-related-chips></div>
+          </div>
+          <p class="search-count" data-result-count aria-live="polite"></p>
+          <ul class="search-results" data-search-results aria-label="검색 결과"></ul>
+        </div>
+        <div class="search-empty" data-empty-block hidden>
+          <p class="search-empty-msg">‘<strong data-empty-q></strong>’ 검색 결과가 없습니다. 다른 키워드로 검색해 보세요.</p>
+          <p class="search-block-title">이런 검색어는 어떠세요?</p>
+          <div class="search-chips" data-empty-chips></div>
+        </div>
+      </div>
+      <p class="search-hint">제목·요약·카테고리·태그·연관키워드에서 찾습니다 · 초성 검색 지원(예: ㅇㅇㅎㅈ → 육아휴직) · Enter 첫 결과로 이동 · Esc 닫기</p>
     </div>
   </section>
 
@@ -419,5 +454,6 @@
 </footer>
 <button type="button" class="back-to-top" aria-label="맨 위로" title="맨 위로"><span aria-hidden="true">↑</span></button>
 <script src="assets/back-to-top.js" defer></script>
+<script src="assets/search.js" defer></script>
 </body>
 </html>
