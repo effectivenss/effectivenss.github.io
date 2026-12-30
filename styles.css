@@ -853,3 +853,172 @@ body { background: var(--bg); color: var(--ink); }
   .latest-card, .latest-go-arrow { transition: none; }
   .latest-card:hover, .latest-card:focus-within { transform: none; }
 }
+
+/* ==========================================================================
+   히어로 주제 칩 링크 · 계산기 바로가기 섹션 (2026-12-31)
+   ========================================================================== */
+.hero-points li {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+}
+.hero-points a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .28);
+  color: #fff;
+  font-size: .84rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+.hero-points a:hover,
+.hero-points a:focus-visible {
+  background: #fff;
+  border-color: #fff;
+  color: #0c1d36;
+  transform: translateY(-1px);
+}
+.hero-points a:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
+.hero-points a:active { transform: translateY(0); }
+
+/* 스티키 헤더에 제목이 가리지 않도록 섹션 앵커 여백 */
+.section[id] { scroll-margin-top: 84px; }
+
+/* 계산기 바로가기 카드 */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+.calc-card {
+  grid-column: span 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 24px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(9, 18, 36, .05), 0 18px 40px -28px rgba(9, 18, 36, .45);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  outline-offset: 2px;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.calc-card:nth-child(4), .calc-card:nth-child(5) { grid-column: span 3; }
+.calc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--card-strong, #0c1d36) 0%, var(--card-accent, #059669) 100%);
+}
+.calc-card:hover,
+.calc-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--card-accent, #059669) 55%, var(--line));
+  box-shadow: 0 2px 4px rgba(9, 18, 36, .06), 0 28px 54px -24px color-mix(in srgb, var(--card-accent, #059669) 50%, transparent);
+}
+.calc-card:focus-visible { outline: 2px solid var(--card-accent, #059669); }
+.calc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.calc-note {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--card-accent, #059669) 13%, #fff);
+  border: 1px solid color-mix(in srgb, var(--card-accent, #059669) 34%, transparent);
+  color: color-mix(in srgb, var(--card-accent, #059669) 78%, #111);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1.4;
+}
+.calc-topic {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+.calc-title {
+  margin: 2px 0 0;
+  font-size: 1.14rem;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.4;
+  color: var(--card-strong, #0c1d36);
+}
+.calc-desc {
+  margin: 0;
+  flex: 1;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.7;
+}
+.calc-go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  font-weight: 700;
+  font-size: .86rem;
+  letter-spacing: -.01em;
+  color: color-mix(in srgb, var(--card-accent, #059669) 80%, #111);
+}
+.calc-go-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--card-accent, #059669);
+  color: #fff;
+  font-size: .82rem;
+  transition: transform .2s ease;
+}
+.calc-card:hover .calc-go-arrow,
+.calc-card:focus-visible .calc-go-arrow { transform: translateX(4px); }
+
+@media (max-width: 900px) {
+  .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .calc-card, .calc-card:nth-child(4), .calc-card:nth-child(5) { grid-column: auto; }
+  .calc-card:nth-child(5) { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .section[id] { scroll-margin-top: 128px; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .calc-card, .calc-card:nth-child(5) { grid-column: auto; }
+  .calc-card { padding: 22px 20px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-points a, .calc-card, .calc-go-arrow { transition: none; }
+  .hero-points a:hover, .hero-points a:focus-visible,
+  .calc-card:hover, .calc-card:focus-visible { transform: none; }
+  .calc-card:hover .calc-go-arrow,
+  .calc-card:focus-visible .calc-go-arrow { transform: none; }
+}
+
+/* 헤더 터치 영역 44px 보장 (2026-12-31) */
+.brand { min-height: 44px; }
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
